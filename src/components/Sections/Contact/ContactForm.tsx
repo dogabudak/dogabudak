@@ -1,3 +1,4 @@
+import {PaperAirplaneIcon} from '@heroicons/react/outline';
 import {FC, memo, useCallback, useMemo, useState} from 'react';
 
 interface FormData {
@@ -6,7 +7,7 @@ interface FormData {
   message: string;
 }
 
-const ContactForm: FC = memo(() => {
+const ContactForm: FC<{recipient: string}> = memo(({recipient}) => {
   const defaultData = useMemo(
     () => ({
       name: '',
@@ -29,46 +30,66 @@ const ContactForm: FC = memo(() => {
     [data],
   );
 
+  // No backend: hand the message to the visitor's own mail app, already filled in.
   const handleSendMessage = useCallback(
-    async (event: React.FormEvent<HTMLFormElement>) => {
+    (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      /**
-       * This is a good starting point to wire up your form submission logic
-       * */
-      console.log('Data to send: ', data);
+      const subject = encodeURIComponent(`Hello from ${data.name}`);
+      const body = encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`);
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
     },
-    [data],
+    [data, recipient],
   );
 
   const inputClasses =
-    'bg-neutral-700 border-0 focus:border-0 focus:outline-none focus:ring-1 focus:ring-orange-600 rounded-md placeholder:text-neutral-400 placeholder:text-sm text-neutral-200 text-sm';
+    'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-orange-400/60 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-orange-400/20';
 
   return (
-    <form className="grid min-h-[320px] grid-cols-1 gap-y-4" method="POST" onSubmit={handleSendMessage}>
-      <input className={inputClasses} name="name" onChange={onChange} placeholder="Name" required type="text" />
-      <input
-        autoComplete="email"
-        className={inputClasses}
-        name="email"
-        onChange={onChange}
-        placeholder="Email"
-        required
-        type="email"
-      />
-      <textarea
-        className={inputClasses}
-        maxLength={250}
-        name="message"
-        onChange={onChange}
-        placeholder="Message"
-        required
-        rows={6}
-      />
+    <form className="flex flex-col gap-y-4" method="POST" onSubmit={handleSendMessage}>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-y-2">
+          <span className="text-xs font-medium text-slate-400">Name</span>
+          <input
+            autoComplete="name"
+            className={inputClasses}
+            name="name"
+            onChange={onChange}
+            placeholder="Your name"
+            required
+            type="text"
+          />
+        </label>
+        <label className="flex flex-col gap-y-2">
+          <span className="text-xs font-medium text-slate-400">Email</span>
+          <input
+            autoComplete="email"
+            className={inputClasses}
+            name="email"
+            onChange={onChange}
+            placeholder="you@example.com"
+            required
+            type="email"
+          />
+        </label>
+      </div>
+      <label className="flex flex-col gap-y-2">
+        <span className="text-xs font-medium text-slate-400">Message</span>
+        <textarea
+          className={`${inputClasses} resize-none`}
+          maxLength={1000}
+          name="message"
+          onChange={onChange}
+          placeholder="What would you like to talk about?"
+          required
+          rows={5}
+        />
+      </label>
       <button
         aria-label="Submit contact form"
-        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800"
+        className="bg-accent-gradient group mt-2 inline-flex w-max items-center gap-x-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition duration-300 hover:shadow-orange-500/40 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900"
         type="submit">
         Send Message
+        <PaperAirplaneIcon className="h-4 w-4 rotate-45 transition-transform group-hover:translate-x-0.5" />
       </button>
     </form>
   );

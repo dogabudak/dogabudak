@@ -1,25 +1,28 @@
-import {ChevronUpIcon} from '@heroicons/react/outline';
+import {ArrowUpIcon} from '@heroicons/react/outline';
 import {FC, memo} from 'react';
 
 import {SectionId} from '../../data/data';
 import Socials from '../Socials';
 
 const Footer: FC = memo(() => (
-  <div className="relative bg-neutral-900 px-4 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
-    <div className="absolute inset-x-0 -top-4 flex justify-center sm:-top-6">
-      <a
-        className="rounded-full bg-neutral-100 p-1 ring-white ring-offset-2 ring-offset-gray-700/80 focus:outline-none focus:ring-2 sm:p-2"
-        href={`/#${SectionId.Hero}`}>
-        <ChevronUpIcon className="h-6 w-6 bg-transparent sm:h-8 sm:w-8" />
-      </a>
-    </div>
-    <div className="flex flex-col items-center gap-y-6">
-      <div className="flex gap-x-4 text-neutral-500">
+  <footer className="border-t border-white/[0.06] bg-ink-950 px-5 py-10 lg:px-8">
+    <div className="mx-auto flex max-w-screen-lg flex-col items-center justify-between gap-6 sm:flex-row">
+      <span className="text-sm text-slate-500">
+        © {new Date().getFullYear()} <span className="text-slate-300">Doğa Budak</span> · Munich
+      </span>
+      <div className="flex items-center gap-x-4 text-slate-500">
         <Socials />
       </div>
-      <span className="text-sm text-neutral-700">© Copyright 2022 Tim Baker</span>
+      <a
+        className="group inline-flex items-center gap-x-2 text-sm text-slate-400 transition-colors hover:text-white focus:outline-none focus-visible:text-white"
+        href={`/#${SectionId.Hero}`}>
+        Back to top
+        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition group-hover:-translate-y-0.5 group-hover:border-orange-400/40">
+          <ArrowUpIcon className="h-4 w-4" />
+        </span>
+      </a>
     </div>
-  </div>
+  </footer>
 ));
 
 Footer.displayName = 'Footer';

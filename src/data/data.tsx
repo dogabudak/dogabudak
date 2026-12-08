@@ -54,18 +54,19 @@ export type SectionId = (typeof SectionId)[keyof typeof SectionId];
  */
 export const heroData: Hero = {
   imageSrc: heroImage,
-  name: `Hi, I'm Doğa Budak.`,
+  name: 'Doğa Budak',
+  eyebrow: 'Senior Software Engineer · Munich, Germany',
   description: (
     <>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I'm a Munich-based <strong className="text-stone-100">Full Stack Software Engineer</strong> with over a decade
-        of experience across startups and scaleups. Currently, I work at{' '}
-        <strong className="text-stone-100">ParcelLab</strong> building tools that power seamless post-purchase customer
-        experiences.
+      <p>
+        A <strong className="font-semibold text-white">Full Stack Software Engineer</strong> with over a decade of
+        experience across startups and scaleups. Currently at{' '}
+        <strong className="font-semibold text-white">ParcelLab</strong>, building tools that power seamless
+        post-purchase customer experiences.
       </p>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I love shipping meaningful software, working on side projects like games and analytics platforms, and exploring
-        how code, design, and human behavior intersect. When I’m not coding, you’ll find me biking, parenting, or
+      <p className="text-slate-400">
+        I love shipping meaningful software, building side projects like games and analytics platforms, and exploring
+        how code, design, and human behavior intersect. Off the keyboard you&apos;ll find me biking, parenting, or
         planning my next adventure.
       </p>
     </>
@@ -91,10 +92,10 @@ export const heroData: Hero = {
 export const aboutData: About = {
   profileImageSrc: profilepic,
   description: (
-    <p className="prose prose-sm text-gray-300 sm:prose-base">
+    <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
       I'm a software engineer with over 10 years of experience building scalable web applications and backend systems.
-      I'm passionate about clean code, thoughtful architecture, and creating tools that make a real difference.
-      Outside of work, I enjoy game development, exploring new technologies, and spending time with my family.
+      I'm passionate about clean code, thoughtful architecture, and creating tools that make a real difference. Outside
+      of work, I enjoy game development, exploring new technologies, and spending time with my family.
     </p>
   ),
   aboutItems: [
@@ -156,14 +157,97 @@ export const skills: SkillGroup[] = [
  * Projects section
  */
 export const projects: Project[] = [
-  {name: 'Piarka', description: 'A travel assistant designed for curious solo explorers.'},
-  {name: 'Sliden & Learn', description: 'A playful multilingual animal quiz for toddlers.'},
-  {name: '81 Guides', description: 'Tourist info app for all 81 cities in Turkey.'},
-  {name: 'An Unusual Refugee', description: 'A narrative survival game on an alien planet.'},
-  {name: 'Into the Light', description: 'A roguelike RPG with procedural dungeons and turn-based combat.'},
-  {name: 'dogabudak.com', description: 'My personal portfolio and playground.'},
-  {name: 'Piarka Software', description: 'A small studio for experimental tech and games.'},
-  {name: 'Yeşil Doğa', description: 'A green initiative focused on ecological awareness.'},
+  // In progress
+  {
+    name: 'Piarka',
+    description: 'A travel assistant designed for curious solo explorers.',
+    status: 'building',
+    kind: 'App',
+    featured: true,
+  },
+  {name: '81 Guides', description: 'Tourist info app for all 81 cities in Turkey.', status: 'building', kind: 'App'},
+  {
+    name: 'Into the Light',
+    description: 'A roguelike RPG with procedural dungeons and turn-based combat.',
+    status: 'building',
+    kind: 'Game',
+  },
+  {
+    name: 'An Unusual Refugee',
+    description: 'A battle-royale extraction game on a shared hex-grid planet, for browser and mobile.',
+    status: 'building',
+    kind: 'Game',
+  },
+  {
+    name: 'P-Trader',
+    description: 'A Rust research bot that paper-trades a Bollinger mean-reversion strategy on live crypto prices.',
+    status: 'building',
+    kind: 'Trading tool',
+  },
+  {
+    name: 'Yeşil Doğa',
+    description:
+      'A browser extension that shows where a company is from and how sustainable it is. Earnings go to environmental causes.',
+    status: 'building',
+    kind: 'Browser extension',
+  },
+  {
+    name: 'Body Count',
+    description: 'A private, playful app for logging your dating history as collectible cartoon avatars.',
+    status: 'building',
+    kind: 'App',
+  },
+  {
+    name: 'Territoria',
+    description:
+      'A multiplayer strategy game for 4–10 friends on a map of 2,000 regions, playable in the browser or on mobile.',
+    status: 'building',
+    kind: 'Game',
+  },
+
+  // Finished
+  {
+    name: 'unusual_whale_rs',
+    description: 'Rust client for the Unusual Whales market-data API, with REST and WebSocket support.',
+    status: 'finished',
+    kind: 'Rust library',
+    href: 'https://github.com/dogabudak/unusual-whales',
+  },
+  {
+    name: 'btcturk_websockets',
+    description: "Rust client for BtcTurk's WebSocket API: live tickers, order books and order management.",
+    status: 'finished',
+    kind: 'Rust library',
+    href: 'https://github.com/dogabudak/btcturk_websockets',
+  },
+  {
+    name: 'csvtojson-ts',
+    description: 'A TypeScript rewrite of csvtojson: smaller, fully typed, and free of the Bluebird dependency.',
+    status: 'finished',
+    kind: 'npm package',
+    href: 'https://github.com/dogabudak/csvtojson-ts',
+  },
+  {
+    name: 'dogabudak.com',
+    description: 'My personal portfolio and playground: the site you are looking at.',
+    status: 'finished',
+    kind: 'Website',
+    href: 'https://dogabudak.com',
+  },
+  {
+    name: 'piarkasoftware.com',
+    description: 'Website for Piarka Software, a small studio for experimental tech and games.',
+    status: 'finished',
+    kind: 'Website',
+    href: 'https://piarkasoftware.com',
+  },
+  {
+    name: 'rocket_jwt_auth',
+    description: 'JWT bearer-token authentication guard for the Rocket web framework.',
+    status: 'finished',
+    kind: 'Rust library',
+    href: 'https://github.com/dogabudak/rocket_jwt_auth',
+  },
 ];
 
 /**

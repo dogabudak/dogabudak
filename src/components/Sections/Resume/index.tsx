@@ -1,37 +1,35 @@
 import {FC, memo} from 'react';
 
-import {education, experience, projects, SectionId, skills} from '../../../data/data';
-import Section from '../../Layout/Section';
-import {ProjectGroup} from './Projects';
+import {education, experience, SectionId, skills} from '../../../data/data';
+import Section, {SectionHeading} from '../../Layout/Section';
 import ResumeSection from './ResumeSection';
 import {SkillGroup} from './Skills';
 import TimelineItem from './TimelineItem';
 
 const Resume: FC = memo(() => {
   return (
-    <Section className="bg-neutral-100" sectionId={SectionId.Resume}>
-      <div className="flex flex-col divide-y-2 divide-neutral-300">
-        <ResumeSection title="Education">
-          {education.map((item, index) => (
-            <TimelineItem item={item} key={`${item.title}-${index}`} />
-          ))}
-        </ResumeSection>
+    <Section className="bg-ink-900" sectionId={SectionId.Resume}>
+      <SectionHeading eyebrow="02 — Resume" title="Experience & skills" />
+      <div className="flex flex-col divide-y divide-white/[0.06]">
         <ResumeSection title="Work">
           {experience.map((item, index) => (
             <TimelineItem item={item} key={`${item.title}-${index}`} />
           ))}
         </ResumeSection>
-        <ResumeSection title="Skills">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {skills.map((skillgroup, index) => (
-              <SkillGroup key={`${skillgroup.name}-${index}`} skillGroup={skillgroup} />
-            ))}
-          </div>
+        <ResumeSection title="Education">
+          {education.map((item, index) => (
+            <TimelineItem item={item} key={`${item.title}-${index}`} />
+          ))}
         </ResumeSection>
-        <ResumeSection title="Projects">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {projects.map((project, index) => (
-              <ProjectGroup key={`${project.name}-${index}`} projectGroup={project} />
+        <ResumeSection title="Skills">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {skills.map((skillgroup, index) => (
+              <div
+                className="reveal sm:last:odd:col-span-2"
+                key={`${skillgroup.name}-${index}`}
+                style={{transitionDelay: `${index * 60}ms`}}>
+                <SkillGroup skillGroup={skillgroup} />
+              </div>
             ))}
           </div>
         </ResumeSection>

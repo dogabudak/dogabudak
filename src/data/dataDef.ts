@@ -23,6 +23,7 @@ export interface HomepageMeta {
 export interface Hero {
   imageSrc: string;
   name: string;
+  eyebrow?: string;
   description: JSX.Element;
   actions: HeroActionItem[];
 }
@@ -50,11 +51,19 @@ export interface AboutItem {
 }
 
 /**
- * Stat section
+ * Projects section
  */
+export type ProjectStatus = 'building' | 'finished';
+
 export interface Project {
   name: string;
-  description: string;
+  description?: string;
+  status: ProjectStatus;
+  /** Short label such as "Game" or "Rust library". */
+  kind?: string;
+  href?: string;
+  /** Spans two columns in the grid. */
+  featured?: boolean;
 }
 
 /**
